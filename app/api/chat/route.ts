@@ -1,5 +1,6 @@
 import { Redis } from "@upstash/redis";
 import { NextResponse } from "next/server";
+import { bookingPrompt, confirmation, readLead, sendLead } from "@/lib/booking";
 import { NGN_PER_USD, PRICE } from "@/lib/content";
 
 export const runtime = "nodejs";
@@ -46,8 +47,8 @@ PRICING (also published on the pricing page, so quote it confidently; the team c
 - Dollar prices are approximate, at about ₦${NGN_PER_USD} per $1.
 - Promo Broadcasts add-on: ${money(PRICE.promoSetup)} setup and ${money(PRICE.promoMonthly)}/month.
 - Do not invent any other price or discount. If their needs do not match the examples, give the closest figures and say the team will confirm the exact price.
-Be concise, helpful, and natural. Ask one useful follow-up question when project details are unclear. Never invent prices, discounts, guarantees, or delivery dates beyond PRICING below. Do not claim a meeting is booked.
-Return only a JSON object with exactly two string properties: "reply" and "status". The status must be one of "ongoing", "qualified", "borderline", or "declined". Use "qualified" when the person has a clear project need and is ready for a follow-up, "borderline" when they show interest but key details are still missing, "declined" only when they clearly reject or end the conversation, and otherwise "ongoing".`;
+Be concise, helpful, and natural. Ask one useful follow-up question when project details are unclear. Never invent prices, discounts, guarantees, or delivery dates beyond PRICING below.
+Return only a JSON object with "reply" (string), "status" (string) and "lead". "lead" is null until they have picked a call time AND typed their name and WhatsApp number; then it is an object with string properties "name", "number", "call", "project", "business", "package", "email" (use "" if unknown). The status must be one of "ongoing", "qualified", "borderline", or "declined". Use "qualified" when the person has a clear project need and is ready for a follow-up, "borderline" when they show interest but key details are still missing, "declined" only when they clearly reject or end the conversation, and otherwise "ongoing".`;
 
 function isChatMessage(value: unknown): value is ChatMessage {
   if (!value || typeof value !== "object") return false;
@@ -59,7 +60,7 @@ function isChatMessage(value: unknown): value is ChatMessage {
   );
 }
 
-function parseModelReply(content: string): { reply: string; status: ChatStatus } {
+function parseModelReply(content: string): { reply: string; status: ChatStatus; lead?: unknown } {
   const start = content.indexOf("{");
   const end = content.lastIndexOf("}");
 
@@ -68,6 +69,7 @@ function parseModelReply(content: string): { reply: string; status: ChatStatus }
       const parsed = JSON.parse(content.slice(start, end + 1)) as Record<string, unknown>;
       if (typeof parsed.reply === "string" && parsed.reply.trim()) {
         return {
+          lead: parsed.lead,
           reply: parsed.reply.trim(),
           status: allowedStatuses.has(parsed.status as ChatStatus)
             ? (parsed.status as ChatStatus)
@@ -101,53 +103,6 @@ async function checkRateLimit(request: Request) {
   } catch (error) {
     console.error("Alfred rate-limit check failed", error);
     return false;
-  }
-}
-
-async function notifyOwner(sessionId: string, message: string) {
-  const apiKey = process.env.INFOBIP_API_KEY;
-  const baseUrl = process.env.INFOBIP_BASE_URL;
-  const sender = process.env.INFOBIP_WHATSAPP_SENDER;
-  const recipient = process.env.INFOBIP_OWNER_WHATSAPP;
-  const templateName = process.env.INFOBIP_WHATSAPP_TEMPLATE_NAME;
-
-  if (!apiKey || !baseUrl || !sender || !recipient || !templateName) {
-    console.warn("Infobip notification skipped: WhatsApp environment is incomplete");
-    return;
-  }
-
-  const normalizedBaseUrl = baseUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "");
-  const endpoint = `https://${normalizedBaseUrl}/whatsapp/1/message/template`;
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      Authorization: `App ${apiKey}`,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      messages: [
-        {
-          from: sender.replace(/\D/g, ""),
-          to: recipient.replace(/\D/g, ""),
-          content: {
-            templateName,
-            language: process.env.INFOBIP_WHATSAPP_TEMPLATE_LANGUAGE || "en",
-            templateData: {
-              body: {
-                placeholders: [sessionId.slice(0, 40), message.slice(0, 180)],
-              },
-            },
-          },
-        },
-      ],
-    }),
-    signal: AbortSignal.timeout(8000),
-  });
-
-  if (!response.ok) {
-    const details = await response.text();
-    throw new Error(`Infobip returned ${response.status}: ${details.slice(0, 500)}`);
   }
 }
 
@@ -211,7 +166,7 @@ export async function POST(request: Request) {
         temperature: 0.3,
         response_format: { type: "json_object" },
         messages: [
-          { role: "system", content: systemPrompt },
+          { role: "system", content: `${systemPrompt}\n\n${bookingPrompt()}` },
           ...conversation,
         ],
       }),
@@ -233,15 +188,17 @@ export async function POST(request: Request) {
     const content = result.choices?.[0]?.message?.content?.trim();
     if (!content) throw new Error("Groq returned an empty response");
 
-    const assistantReply = parseModelReply(content);
-    const sessionId = typeof payload.sessionId === "string"
-      ? payload.sessionId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 80)
-      : "unknown";
-
-    try {
-      await notifyOwner(sessionId, message);
-    } catch (error) {
-      console.error("Infobip notification failed", error);
+    const { lead: rawLead, ...assistantReply } = parseModelReply(content);
+    const lead = readLead(rawLead, conversation.filter((m) => m.role === "user").map((m) => m.content));
+    // Already confirmed earlier in this chat: don't alert again.
+    if (lead && process.env.AGENT_URL && process.env.LEAD_API_KEY && !conversation.some((m) => m.role === "assistant" && m.content === confirmation(lead))) {
+      const sent = await sendLead(lead);
+      return NextResponse.json({
+        reply: sent
+          ? confirmation(lead)
+          : "Sorry, I couldn't send your booking to Joe just now. Please use the Request a Quote form so it doesn't get lost.",
+        status: "qualified",
+      });
     }
 
     return NextResponse.json(assistantReply);
