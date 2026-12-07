@@ -279,6 +279,12 @@ export const PRICE = {
   monthlyInventoryMany: 10_000, // inventory add-on with 3+ channels
   manyChannelsFrom: 3,
   customFrom: 350_000,
+  // Shop agent (ADA) for fashion and similar brands
+  shopAgent: 100_000, // WhatsApp agent alone
+  shopAgentWithWebsite: 350_000,
+  shopMonthly: 15_000,
+  promoSetup: 100_000,
+  promoMonthly: 10_000,
 };
 
 export const channelOptions = [
