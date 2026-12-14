@@ -8,9 +8,22 @@ import { ChatProvider } from "@/components/context/ChatContext";
 
 export default function ClientWrapper({children}: {children: React.ReactNode}) {
     const [animateUp, setAnimateUp] = useState(false)
+    const [skipSplash, setSkipSplash] = useState(false)
 
     useEffect(() => {
-        const timeout = setTimeout(() => setAnimateUp(true), 5800)
+        let seen = false;
+        try {
+            seen = sessionStorage.getItem('rexon_splash') === '1';
+        } catch {}
+        if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setSkipSplash(true);
+            setAnimateUp(true);
+            return;
+        }
+        const timeout = setTimeout(() => {
+            setAnimateUp(true);
+            try { sessionStorage.setItem('rexon_splash', '1'); } catch {}
+        }, 1500)
         return() => clearTimeout(timeout);
     }, [])
 
@@ -22,7 +35,9 @@ export default function ClientWrapper({children}: {children: React.ReactNode}) {
 
     return(
         <ChatProvider>
-            <LoadingScreen animateUp={animateUp}/>
+            {!skipSplash && <LoadingScreen animateUp={animateUp}/>}
+            {/* before the page content so keyboard users reach the nav first */}
+            {animateUp && <NavBar />}
             {/*
               The page is rendered from the very first paint (so search engines and
               link previews get real HTML), with the splash laid over it. The key
@@ -34,10 +49,7 @@ export default function ClientWrapper({children}: {children: React.ReactNode}) {
             </div>
             {
                 animateUp && (
-                    <>
-                    <NavBar />
                     <AlfredChat />
-                    </>
                 )
             }
         </ChatProvider>

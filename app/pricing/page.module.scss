@@ -8,18 +8,6 @@ $ink: #0a0a0a;
   overflow-x: clip;
 }
 
-.eyebrow {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: $cream;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-}
-
 .header {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -28,7 +16,7 @@ $ink: #0a0a0a;
 
   &__text {
     h1 {
-      margin: 1.2rem 0 1rem;
+      margin: 0 0 1rem;
       font-size: clamp(2.1rem, 4.2vw, 3.4rem);
       line-height: 1.1;
       font-weight: 900;
@@ -62,6 +50,7 @@ $ink: #0a0a0a;
     font-size: 0.95rem;
     font-weight: 600;
     padding: 0.55rem 1.3rem;
+    min-height: 44px;
     border: 0;
     border-radius: 999px;
     background: transparent;
@@ -113,7 +102,7 @@ $ink: #0a0a0a;
   }
 
   &_popular {
-    background: linear-gradient(160deg, #1d1d1d, var(--surface));
+    background: #1b1b1b;
     border-color: rgba(240, 236, 228, 0.55);
   }
 
@@ -154,20 +143,6 @@ $ink: #0a0a0a;
   }
 }
 
-.badge {
-  position: absolute;
-  top: -13px;
-  right: 24px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background: $cream;
-  color: $ink;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-}
-
 .price {
   display: flex;
   flex-direction: column;
@@ -203,7 +178,7 @@ $ink: #0a0a0a;
 
   &__form {
     h2 {
-      margin: 1rem 0 0.6rem;
+      margin: 0 0 0.6rem;
       font-size: clamp(1.6rem, 3vw, 2.3rem);
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -223,8 +198,6 @@ $ink: #0a0a0a;
     legend {
       font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 0.7rem;
     }
@@ -242,10 +215,8 @@ $ink: #0a0a0a;
     align-self: start;
 
     > span {
-      font-size: 0.8rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
       opacity: 0.65;
     }
 
@@ -342,7 +313,7 @@ $ink: #0a0a0a;
   color: $ink;
 
   h2 {
-    margin: 1rem 0 0.8rem;
+    margin: 0 0 0.8rem;
     font-size: clamp(1.7rem, 3.2vw, 2.5rem);
     font-weight: 900;
     letter-spacing: -0.02em;
@@ -354,11 +325,6 @@ $ink: #0a0a0a;
     line-height: 1.7;
     margin-bottom: 1.5rem;
     max-width: 560px;
-  }
-
-  .eyebrow {
-    color: $ink;
-    border-color: rgba(10, 10, 10, 0.25);
   }
 
   &__art {
@@ -379,13 +345,13 @@ $ink: #0a0a0a;
     border: 1px solid var(--line);
     border-radius: 18px;
     background: var(--surface);
-    padding: 1.2rem 1.5rem;
-
+    
     &[open] { border-color: rgba(240, 236, 228, 0.35); }
   }
 
   summary {
     cursor: pointer;
+    padding: 1.2rem 1.5rem;
     font-weight: 600;
     font-size: 1.05rem;
     list-style: none;
@@ -407,7 +373,7 @@ $ink: #0a0a0a;
   details[open] summary::after { transform: rotate(45deg); }
 
   p {
-    margin-top: 0.9rem;
+    padding: 0 1.5rem 1.2rem;
     color: var(--muted);
     line-height: 1.7;
   }

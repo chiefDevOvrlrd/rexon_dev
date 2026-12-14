@@ -132,10 +132,7 @@ $transition-fast: all 0.2s ease;
       font-size: 0.875rem;
       font-weight: 600;
       color: $color-white;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.2;
+      line-height: 1.3;
     }
 
     &--subtitle {
@@ -151,8 +148,8 @@ $transition-fast: all 0.2s ease;
   // Close Button
   &__closeButton {
     flex-shrink: 0;
-    width: 28px;
-    height: 28px;
+    width: 44px;
+    height: 44px;
     border-radius: $border-radius-xl;
     background: transparent;
     border: 1px solid $color-white-15;
@@ -302,7 +299,7 @@ $transition-fast: all 0.2s ease;
 
   &__consentText {
     font-size: 0.6875rem;
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.65);
     width: 100%;
   }
 

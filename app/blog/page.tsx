@@ -30,7 +30,6 @@ export default async function BlogIndex() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <span className={styles.eyebrow}>The Rexon blog</span>
         <h1>Straight talk on AI agents and automation for your business.</h1>
         <p>
           Practical guides on WhatsApp automation, AI agents and the software that keeps a growing business running.

@@ -8,18 +8,6 @@ $ink: #0a0a0a;
   overflow-x: clip;
 }
 
-.eyebrow {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: $cream;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-}
-
 .header {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -28,7 +16,7 @@ $ink: #0a0a0a;
 
   &__text {
     h1 {
-      margin: 1.2rem 0 1rem;
+      margin: 0 0 1rem;
       font-size: clamp(2.1rem, 4.2vw, 3.4rem);
       line-height: 1.1;
       font-weight: 900;
@@ -110,29 +98,9 @@ $ink: #0a0a0a;
   button { margin-top: 0.4rem; }
 }
 
-.kind {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: $ink;
-  background: $cream;
-  padding: 0.22rem 0.65rem;
-  border-radius: 6px;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-
-  span {
-    font-size: 0.78rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    color: var(--muted);
-  }
+.agent .channels {
+  flex: 0;
+  font-size: 0.85rem;
 }
 
 .grid {

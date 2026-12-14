@@ -94,7 +94,7 @@ export const products: Product[] = [
     id: "promo",
     name: "Promo Broadcasts",
     kind: "Feature",
-    channels: ["WhatsApp", "Works with any Rexon agent"],
+    channels: ["WhatsApp, with any Rexon agent"],
     tagline: "Bring past customers and enquiries back",
     description:
       "Your agent remembers everyone who has ever messaged your business, whether they bought or not. When you have a new offer, discount or product video, send it to those people in one command and remind them what you do. It only reaches people who contacted you first, never random numbers.",
