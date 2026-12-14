@@ -32,7 +32,7 @@ const textVariant = {
 //components
 const ProfileCard = ({profileImage, name, role, bio, custom = 0 }: ProfileCardProps) => {
     return (
-        <motion.div className={styles.profileCard}
+        <motion.div className={styles.profileCard} tabIndex={0}
             variants={textVariant} custom={custom}
             initial="hidden"
             whileInView="visible"
@@ -84,10 +84,10 @@ const AboutUs = () => {
                 >
 
                     <h2>
-                        Meet the Engineers of Rexon Dev!
+                        Meet the engineers of Rexon Dev
                     </h2>
                     <p>
-                        We are not just developers and designers; we are a team of actual engineers driven by a shared passion for building robust and elegant digital solutions. For us, creativity personified is about applying a methodical, engineering mindset to every challenge, transforming your digital dreams into tangible realities.
+                        We are not just developers and designers; we are a team of actual engineers driven by a shared passion for building robust and elegant digital solutions. We approach every project methodically, the way engineers should, and turn your idea into something that works.
                     </p>
                 </motion.div>
             </div>
@@ -107,7 +107,7 @@ const AboutUs = () => {
                         profileImage: "/profiles/umorenPP.jpg",
                         name: "Emmanuel Umoren",
                         role: "UI/UX Designer, Chief Product Officer",
-                        bio: "Emmanuel, CPO and lead UI/UX engineer, combines a keen eye for design with a user-centric approach. Proficient in Figma, and user research methodologies, he ensures every project not only meets business goals but also delivers an exceptional user experience and best believe he's always ging to deliver."
+                        bio: "Emmanuel, CPO and lead UI/UX engineer, combines a keen eye for design with a user-centric approach. Proficient in Figma, and user research methodologies, he ensures every project not only meets business goals but also delivers an exceptional user experience and best believe he's always going to deliver."
                     },{
                         profileImage: "/profiles/milesPP.jpg",
                         name: "Henry Okoronkwo",

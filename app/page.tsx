@@ -33,10 +33,9 @@ const inView = {
   variants: reveal,
 } as const;
 
-function SectionHead({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
+function SectionHead({ title, text }: { title: string; text?: string }) {
   return (
     <motion.div className={styles.sectionHead} {...inView}>
-      <span className={styles.eyebrow}>{eyebrow}</span>
       <h2>{title}</h2>
       {text && <p>{text}</p>}
     </motion.div>
@@ -56,9 +55,6 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <span className={styles.pill}>
-            <i /> AI agents &amp; software for growing businesses
-          </span>
           <h1>
             We build AI agents that run your customer chats, and the software around them.
           </h1>
@@ -112,7 +108,6 @@ export default function Home() {
       {/* AI AGENTS */}
       <section id="agents" className={styles.section}>
         <SectionHead
-          eyebrow="AI agents"
           title="Meet the agents we've already built"
           text="Real products running real conversations. Tap any of them and Alfred will walk you through how it could work for your business."
         />
@@ -127,7 +122,6 @@ export default function Home() {
                 <Image src={p.illustration} alt={`${p.name} illustration`} fill sizes="(max-width: 900px) 80vw, 40vw" />
               </div>
               <div className={styles.product__body}>
-                <span className={styles.kind}>{p.kind}</span>
                 <h3>{p.name}</h3>
                 <h4>{p.tagline}</h4>
                 <p>{p.description}</p>
@@ -136,11 +130,7 @@ export default function Home() {
                     <li key={o}>{o}</li>
                   ))}
                 </ul>
-                <div className={styles.channels}>
-                  {p.channels.map((c) => (
-                    <span key={c}>{c}</span>
-                  ))}
-                </div>
+                <p className={styles.channels}>Works on: {p.channels.join(", ")}</p>
                 <AskAlfredButton message={p.ask} label={`Ask Alfred about ${p.name}`} variant="solid" />
               </div>
             </motion.article>
@@ -151,7 +141,6 @@ export default function Home() {
       {/* SERVICES */}
       <section className={styles.section}>
         <SectionHead
-          eyebrow="What we do"
           title="Everything your business needs to run smarter"
           text="AI automation is our edge. The same team also designs and builds the web and mobile products around it."
         />
@@ -179,7 +168,6 @@ export default function Home() {
       {/* WORK */}
       <section className={styles.section}>
         <SectionHead
-          eyebrow="Selected work"
           title="Don't just take our word for it"
           text="A few of the sites and platforms we've shipped. Like one? Ask Alfred and he'll tell you how we'd build yours."
         />
@@ -200,7 +188,6 @@ export default function Home() {
         <div className={styles.processWrap}>
           <div>
             <SectionHead
-              eyebrow="How it works"
               title="From first message to live agent"
               text="No jargon, no long waiting. You'll see a working version before you commit to launch."
             />
@@ -224,7 +211,7 @@ export default function Home() {
 
       {/* FAQ */}
       <section className={styles.section}>
-        <SectionHead eyebrow="Good to know" title="Questions we hear a lot" />
+        <SectionHead title="Questions we hear a lot" />
         <div className={styles.faqs}>
           {faqs.map((f) => (
             <details key={f.q}>

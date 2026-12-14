@@ -105,7 +105,7 @@
     }
   }
 
-  &:hover{
+  &:hover, &:focus-within, &:focus{
     // height: 300px;
     .profileCard__picture{
       img{
@@ -161,4 +161,39 @@
       grid-template-columns: 1fr;
     }
   }
+}
+
+.aboutUs .ourEngineers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .aboutUs .ourEngineers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .aboutUs .ourEngineers { grid-template-columns: 1fr; }
+}
+
+// no hover on phones, so show roles and bios under each photo
+@media (hover: none), (max-width: 768px) {
+  .aboutUs .profileCard {
+    height: auto;
+    max-width: none;
+    background: var(--surface);
+
+    .profileCard__picture img { height: 340px; transform: none; }
+    .profileCard__info {
+      position: static;
+      height: auto;
+      background: none;
+      padding: 1rem;
+
+      h3 { transform: none; }
+      .role, .bio { display: block; opacity: 1; }
+      .bio { font-size: 0.95rem; line-height: 1.6; }
+    }
+  }
+  .aboutUs .ourEngineers:has(.profileCard:hover) .profileCard { filter: none; }
 }

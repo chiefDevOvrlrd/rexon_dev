@@ -15,7 +15,7 @@ const barVariant = {
 }
 
 const linkVariants = {
-    initial: { scale: 1, color: "#454444ff" },      
+    initial: { scale: 1, color: "#a3a3a3" },      
     hover: { scale: 1.2, color: "#fff" },      
     tap: { scale: 1.1, color: "#fff" },
     active: { scale: 1.2, color: "#fff" } 
@@ -55,6 +55,9 @@ export default function NavBar() {
             window.removeEventListener('resize', handleResize);
         };
     }, []);
+
+    // close the mobile menu after moving to another page
+    useEffect(() => { setIsMenuOpen(false); }, [pathname]);
 
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen);
@@ -122,18 +125,18 @@ export default function NavBar() {
                             initial={{ opacity: 0, x: -30 }}
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: -30 }}
-                            transition={{ duration: 0.8, delay: 4 }}
+                            transition={{ duration: 0.8, delay: 0.3 }}
                         >
                             <h4>Dev.</h4>
                         </motion.span>
                     </motion.div>
                 </Link>
 
-                <div className={`${styles.nav__arrow} ${isMenuOpen ? styles.open : ''}`} onClick={toggleMenu}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <button type="button" className={`${styles.nav__arrow} ${isMenuOpen ? styles.open : ''}`} onClick={toggleMenu} aria-label={isMenuOpen ? "Close menu" : "Open menu"} aria-expanded={isMenuOpen}>
+                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M9 5L16 12L9 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
-                </div>
+                </button>
 
                 <div className={styles.nav__button}>
                     <BlackButton

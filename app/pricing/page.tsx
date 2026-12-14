@@ -66,7 +66,6 @@ export default function Pricing() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <span className={styles.eyebrow}>Pricing</span>
           <h1>Simple pricing for agents that pay for themselves.</h1>
           <p>
             Pay once to set up, then a small monthly fee to keep your agent running. One customer service rep costs far
@@ -98,7 +97,7 @@ export default function Pricing() {
 
       {/* PLANS */}
       <section className={styles.block}>
-        <motion.h2 {...fadeUp}>Popular setups</motion.h2>
+        <motion.h2 {...fadeUp}>Common setups</motion.h2>
         <div className={styles.plans}>
           {pricingPlans.map((plan, i) => {
             const q = quote(plan.channels, plan.inventory);
@@ -109,7 +108,6 @@ export default function Pricing() {
                 {...fadeUp}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
               >
-                {plan.popular && <span className={styles.badge}>Most popular</span>}
                 <h3>{plan.name}</h3>
                 <p className={styles.plan__blurb}>{plan.blurb}</p>
                 <div className={styles.price}>
@@ -139,7 +137,6 @@ export default function Pricing() {
       <section className={styles.block}>
         <motion.div className={styles.builder} {...fadeUp}>
           <div className={styles.builder__form}>
-            <span className={styles.eyebrow}>Build your own</span>
             <h2>Pick what you need, see the price.</h2>
             <p>Each channel is priced separately. Add a Google Sheets inventory if you sell products from a stock list.</p>
 
@@ -192,7 +189,6 @@ export default function Pricing() {
       <section className={styles.block}>
         <motion.div className={styles.custom} {...fadeUp}>
           <div>
-            <span className={styles.eyebrow}>Custom builds</span>
             <h2>Websites, mobile apps and custom software</h2>
             <p>
               Anything beyond an agent is scoped individually, based on features, design depth, timeline and tech.

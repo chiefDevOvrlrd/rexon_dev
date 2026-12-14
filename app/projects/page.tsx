@@ -28,7 +28,6 @@ export default function Projects() {
           transition={{ duration: 0.7 }}
           className={styles.header__text}
         >
-          <span className={styles.eyebrow}>Our work</span>
           <h1>Agents, platforms and sites we&apos;ve shipped.</h1>
           <p>
             Every card has a direct line to Alfred. Tap one and he&apos;ll start a conversation about that exact product,
@@ -58,15 +57,10 @@ export default function Projects() {
               <div className={styles.agent__art}>
                 <Image src={p.illustration} alt="" fill sizes="(max-width: 900px) 60vw, 25vw" />
               </div>
-              <span className={styles.kind}>{p.kind}</span>
               <h3>{p.name}</h3>
               <h4>{p.tagline}</h4>
               <p>{p.description}</p>
-              <div className={styles.chips}>
-                {p.channels.map((c) => (
-                  <span key={c}>{c}</span>
-                ))}
-              </div>
+              <p className={styles.channels}>Works on: {p.channels.join(", ")}</p>
               <AskAlfredButton message={p.ask} label={`Ask Alfred about ${p.name}`} variant="solid" />
             </motion.article>
           ))}
